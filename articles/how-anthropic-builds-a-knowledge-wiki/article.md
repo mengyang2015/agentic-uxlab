@@ -1,5 +1,7 @@
 # How Anthropic’s Knowledge Wiki Turns Documents into Answers
 
+*November 29, 2026 · Meng Yang*
+
 *An illustrated look at five steps that turn scattered files into a source-backed knowledge base for AI agents.*
 
 An AI agent can search documents every time someone asks a question. But what if many questions depend on the **same set of documents**?
