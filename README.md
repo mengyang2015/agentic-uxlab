@@ -45,9 +45,13 @@ A `CNAME` is deliberately **not included**: this release uses the GitHub Pages a
 - Newsletter is currently **not connected**: the homepage accurately says “Coming soon.”
 - No claims are made about real-world product performance. Any illustrative article scenario is labeled as such.
 - SVG must stay unchanged; it carries the user's original framework.
-- Current article is an editorial draft based on the user's prior source, ready for content review.
+- The Knowledge Wiki article cites Anthropic's public quickstart and includes the supplied source diagram.
 - `styleguide/` is included for design review. It can be hidden from navigation or removed from production later.
 
 ## Article page
 
 The founding article is `articles/agentic-ux-lifecycle/index.html`. It is linked from both the homepage and the Articles index. A single-file, standalone article preview is available separately from the build package.
+
+## Second article
+
+`articles/how-anthropic-builds-a-knowledge-wiki/index.html` is article 02. Diagram: `assets/images/knowledge-wiki-workflow.png` (the user-supplied original PNG, unchanged). Plain Markdown source is provided as `articles/how-anthropic-builds-a-knowledge-wiki/article.md`.

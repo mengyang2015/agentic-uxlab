@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How Anthropic's Knowledge Wiki turns documents into source-backed answers in five simple steps—and what that means for Agentic UX."><meta name="theme-color" content="#FAFAF8"><link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/design-tokens.css"><link rel="stylesheet" href="../../assets/css/site.css"><title>How Anthropic’s Knowledge Wiki Turns Documents into Answers | The Agentic UX Lab</title><style>
+/* Article 02 scoped layout: a readable column plus a full-width diagram. */
+.article-hero h1{max-width:1050px}
+.article-content .wiki-wide{width:min(1100px,calc(100vw - 40px));max-width:none;position:relative;left:50%;transform:translateX(-50%);margin:40px 0 45px}
+.wiki-image-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#f4f5f8;scrollbar-color:#cbd0d8 #f4f5f8}
+.article-content .wiki-chart{width:100%;border:0;display:block;cursor:zoom-in;max-width:none;min-width:0}
+.article-content .wiki-wide figcaption{font-size:12px;line-height:1.6;margin-top:13px;color:var(--ink-muted)}
+.figure-hint{color:var(--accent);white-space:nowrap}
+.article-content h3{margin-top:25px}
+.article-content .claim-strip{font-weight:650}
+.article-content .refs{font-size:14px}
+@media(max-width:660px){.article-content .wiki-wide{width:calc(100vw - 20px)}.article-content .wiki-chart{width:760px;max-width:none;min-width:760px}.article-content .wiki-wide figcaption{padding:0 10px}.article-content h3{font-size:20px}}
+</style></head><body id="top"><a class="skip-link" href="#main">Skip to content</a><div class="utility"><div class="wrap utility-inner"><div class="status"><span class="status-dot" aria-hidden="true"></span>Independent design research</div><span class="utility-right">THE AGENTIC UX LAB</span></div></div><header class="site-header"><div class="wrap nav"><a class="brand" href="../../index.html" aria-label="The Agentic UX Lab home"><span class="brandmark" aria-hidden="true"></span><span>The Agentic UX Lab</span></a><button type="button" class="mobile-toggle" aria-controls="navlinks" aria-expanded="false" id="menu-toggle">Menu</button><nav id="navlinks" class="navlinks" aria-label="Main navigation"><a href="../../framework/index.html">Framework</a><a href="../../articles/index.html" aria-current="page">Articles</a><a href="../../about/index.html">About</a><a href="../../index.html#dispatch" class="nav-cta">Subscribe</a></nav></div></header><main id="main"><section class="wrap article-hero"><a class="article-back" href="../index.html">Back to Articles</a><div class="overline">Research note · November 2026</div><h1>How Anthropic’s Knowledge Wiki Turns Documents into <em style="font-family:var(--serif);font-weight:400;color:var(--accent)">Answers.</em></h1><p class="hero-short" style="max-width:720px;color:var(--ink-secondary);font-size:18px;line-height:1.65;margin:20px 0 0">Five simple steps behind a living, source-backed knowledge base.</p><div class="article-meta"><span>By Meng Yang</span><span>Agent systems & UX</span><span>Article 02</span></div></section><article class="article-content"><p>An AI agent can search documents every time someone asks a question. But what if many questions depend on the <strong>same set of documents</strong>?</p>
+<p>Anthropic’s <a href="https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki">Knowledge Wiki quickstart</a> explores a different approach: read the documents, build a connected knowledge base, and let agents answer questions from that wiki—with sources attached to their claims.</p>
+<p>The workflow separates <strong>building knowledge</strong> from <strong>using knowledge</strong>.</p>
+<figure class="wiki-wide"><div class="wiki-image-scroll"><img alt="Knowledge Wiki: document batches feed parallel extractors, followed by resolve, analyze, and organize phases. An evolving central wiki supports read-only answering with citations, while new documents trigger another update cycle." aria-label="Open knowledge wiki diagram in a larger view" class="article-diagram wiki-chart" id="original-diagram" role="button" src="../../assets/images/knowledge-wiki-workflow.png" tabindex="0"/></div>
+<figcaption>Figure: A visual explanation of Anthropic’s Knowledge Wiki quickstart, based on its public implementation. This is an independent diagram, not an official Anthropic illustration. <span class="figure-hint">Select the diagram to view it larger.</span></figcaption></figure>
+<h2>Five steps, in plain English</h2>
+<p>The diagram has four steps at <strong>build time</strong> and one step at <strong>question time</strong>.</p>
+<h3>1. Extract — collect claims and sources</h3>
+<p>Multiple extractors read batches of documents in parallel. They identify useful facts, questions, and source references. Each claim needs a trail back to the material it came from.</p>
+<h3>2. Resolve — investigate what does not fit</h3>
+<p>Documents may disagree or leave important gaps. A resolver compares the extracted notes and investigates those issues. If the answer is genuinely missing, the system should say so rather than invent it.</p>
+<h3>3. Analyze — check the evidence</h3>
+<p>Analyzers check the draft wiki entries against the source documents. This step matters because a polished summary can still be wrong or omit an important qualification.</p>
+<h3>4. Organize — turn notes into a wiki</h3>
+<p>An organizer consolidates the checked material into linked Markdown pages. Related facts become easier to find. Different figures, dates, or competing claims should remain distinguishable rather than being merged into one confident answer.</p>
+<h3>5. Answer — read, cite, and explain</h3>
+<p>When someone asks a question, an agent opens the prepared wiki <strong>read-only</strong>. It finds relevant pages, answers the question, and points to the supporting sources. It should also make missing or uncertain evidence clear.</p>
+<h2>Why the wiki needs to keep evolving</h2>
+<p>A knowledge base is useful only while it reflects the documents people depend on.</p>
+<p>When new documents arrive, the build workflow can run again: extract new information, compare it with what is already known, check it, and update the linked pages. The wiki can retain the history of what changed and where each claim came from.</p>
+<p>That does <strong>not</strong> mean the wiki automatically updates itself after every question. New sources still need an ingestion and review process. The diagram’s continuous-ingestion loop illustrates how that process can be repeated over time.</p>
+<h2>A simple example</h2>
+<p>Imagine a support team has two documents: an older policy says refunds are available within seven days; a newer policy says fourteen days.</p>
+<p>A basic search might surface either document. A useful knowledge wiki would keep the <strong>source, date, and relationship</strong> between the two policies visible. If the newer rule replaced the older one, an agent can explain that. If the documents conflict without a clear resolution, it should show the uncertainty.</p>
+<p><em>This is a fictional example to illustrate the design pattern, not a result from Anthropic’s demonstration.</em></p>
+<h2>What this means for Agentic UX</h2>
+<p>For designers, the interesting part is not just faster retrieval. It is how an agent earns trust when it uses stored knowledge.</p>
+<p>People need to be able to answer four questions:</p>
+<ul>
+<li><strong>Where did this come from?</strong> Show the source behind important claims.</li>
+<li><strong>Is it current?</strong> Show dates and make outdated information visible.</li>
+<li><strong>What is uncertain?</strong> Preserve disagreements and missing evidence.</li>
+<li><strong>How does it improve?</strong> Make updates reviewable, rather than silently changing answers.</li>
+</ul>
+<p>A wiki-first approach makes particular sense when agents answer repeated questions about a <strong>relatively stable collection of documents</strong>. There is a tradeoff: preparing and maintaining the wiki takes work, and errors made during extraction can carry into later answers. Good source checking and update rules are essential.</p>
+<p><strong>The design lesson:</strong> A trustworthy agent should do more than provide an answer. It should help people understand <em>why that answer can be trusted—and when it cannot</em>.</p>
+<h2>Source and further reading</h2>
+<ul>
+<li><a href="https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/knowledge-wiki/README.md">Anthropic — Managed Agents: Knowledge Wiki quickstart</a>. The primary source for the build stages, read-only queries, provenance, and conflict handling.</li>
+<li><a href="https://github.com/anthropics/claude-quickstarts/blob/main/managed-agents/README.md">Anthropic — Managed Agents quickstarts</a>. Context for the dynamic workflow and its example.</li>
+</ul>
+<p><em>This article is an independent explanation of Anthropic’s public quickstart. The UX takeaways are the author’s interpretation, not claims that Anthropic has validated a universal design pattern.</em></p>
+</article></main><dialog id="diagram-dialog" aria-label="Knowledge Wiki diagram enlarged"><div class="modal-head"><strong>Knowledge Wiki · full diagram</strong><button type="button" class="modal-close" id="close-diagram">Close</button></div><div class="modal-scroll"><img id="large-diagram" alt="Enlarged knowledge wiki build-and-query workflow diagram" /></div></dialog><footer class="footer"><div class="wrap footer-inner"><div class="footer-brand">The Agentic UX Lab</div><span>© 2026 · Independent design research · Founded by Meng Yang</span><div class="footer-links"><a href="../../about/index.html">About</a><a href="../../articles/index.html">Articles</a></div></div></footer><script src="../../assets/js/site.js" defer></script></body></html>
